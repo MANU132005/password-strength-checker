@@ -1,0 +1,14 @@
+:root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --emerald: #10b981;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+body { background-color: var(--bg-dark); color: #f3f4f6; font-family: 'Outfit', sans-serif; min-height: 100vh; }
+.icon-circle { background: linear-gradient(135deg, var(--emerald), #06b6d4); width: 55px; height: 55px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.glass-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+.bg-dark-input { background-color: #090d16 !important; border: 1px solid var(--border-color) !important; color: #f3f4f6 !important; }
+.btn-emerald { background-color: var(--emerald); border: none; color: #090d16; border-radius: 10px; }
+.btn-emerald:hover { background-color: #059669; color: #090d16; }
+.text-emerald { color: var(--emerald) !important; }
+.strength-bar { height: 6px; border-radius: 3px; background-color: rgba(255, 255, 255, 0.05); transition: background-color 0.2s; }

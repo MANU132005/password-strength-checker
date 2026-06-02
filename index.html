@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <header class="text-center mb-4">
+                    <div class="icon-circle mb-3 mx-auto"><i class="fa-solid fa-shield-halved text-white fs-3"></i></div>
+                    <h1 class="fw-bold text-white h3">Password Strength Shield</h1>
+                    <p class="text-emerald">Test metrics and generate secure credentials</p>
+                </header>
+
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-key text-emerald me-2"></i>Analyze Password</h5>
+                    <div class="input-group mb-3">
+                        <input type="password" id="passwordInput" class="form-control bg-dark-input text-white border-secondary" placeholder="Enter password...">
+                        <button class="btn btn-outline-secondary" type="button" id="toggleVisibilityBtn"><i class="fa-solid fa-eye text-white"></i></button>
+                    </div>
+
+                    <div class="d-flex gap-1 mb-2">
+                        <div class="strength-bar flex-grow-1" id="bar1"></div>
+                        <div class="strength-bar flex-grow-1" id="bar2"></div>
+                        <div class="strength-bar flex-grow-1" id="bar3"></div>
+                        <div class="strength-bar flex-grow-1" id="bar4"></div>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4 small text-muted">
+                        <span>Strength rating: <strong id="strengthLabel" class="text-danger">Too Weak</strong></span>
+                        <span>Entropy: <strong id="entropyLabel" class="text-white">0 bits</strong></span>
+                    </div>
+
+                    <h6 class="text-white small fw-bold mb-2">Requirements checklist:</h6>
+                    <ul class="list-unstyled mb-0 text-muted small">
+                        <li id="reqLength" class="mb-1"><i class="fa-solid fa-circle-xmark me-2 text-danger"></i>At least 8 characters</li>
+                        <li id="reqUpper" class="mb-1"><i class="fa-solid fa-circle-xmark me-2 text-danger"></i>Contains uppercase letter</li>
+                        <li id="reqLower" class="mb-1"><i class="fa-solid fa-circle-xmark me-2 text-danger"></i>Contains lowercase letter</li>
+                        <li id="reqNumber" class="mb-1"><i class="fa-solid fa-circle-xmark me-2 text-danger"></i>Contains a digit</li>
+                        <li id="reqSymbol" class="mb-1"><i class="fa-solid fa-circle-xmark me-2 text-danger"></i>Contains special character</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-gears text-emerald me-2"></i>Generate Credentials</h5>
+                    <div class="input-group mb-3">
+                        <input type="text" id="generatedPassword" class="form-control bg-dark-input text-white border-secondary" readonly>
+                        <button class="btn btn-emerald" type="button" id="copyBtn"><i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label text-muted small fw-medium">Length: <strong id="lengthValue">12</strong></label>
+                            <input type="range" class="form-range" id="genLength" min="6" max="32" value="12">
+                        </div>
+                        <div class="col-6 d-flex flex-column justify-content-center">
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" id="genUpper" checked>
+                                <label class="form-check-label text-muted small">Uppercase</label>
+                            </div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" id="genNumbers" checked>
+                                <label class="form-check-label text-muted small">Numbers</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="genSymbols" checked>
+                                <label class="form-check-label text-muted small">Special chars</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-emerald w-100 mt-4 py-2 fw-semibold" id="generateBtn">Generate Secure Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
